@@ -672,7 +672,7 @@
 
   var LANGKAH_SHARE =
     '<li><span class="n">1</span><span>Ketuk tombol hijau di bawah, lalu pilih <strong>WhatsApp</strong> di menu bagikan HP Anda.</span></li>' +
-    '<li><span class="n">2</span><span>Pilih chat <strong>Faridh (0851-5548-8613)</strong>. Foto KTP dan foto rumah sudah terlampir, data Anda jadi keterangannya. Kalau chatnya belum ada, buka dulu lewat tombol di bawah tombol hijau, kirim pesannya, lalu kembali ke form ini.</span></li>' +
+    '<li><span class="n">2</span><span>Pilih chat <strong>Faridh (0851-5548-8613)</strong>. Foto KTP dan foto rumah sudah terlampir, data Anda jadi keterangannya.</span></li>' +
     '<li><span class="n">3</span><span>Kalau teks datanya tidak muncul di WhatsApp, <strong>tekan lama kolom pesan lalu ketuk Tempel</strong> — datanya sudah kami salin. Setelah itu ketuk kirim.</span></li>';
 
   var LANGKAH_MANUAL =
@@ -686,8 +686,7 @@
     $("checklist").innerHTML = LANGKAH_SHARE;
     setStatus("");
     $("share-btn").hidden = false;
-    $("wa-link").className = "alt";
-    $("wa-link-text").textContent = "Chat Faridh belum ada? Buka chatnya dulu";
+    $("wa-link").hidden = true;
   }
 
   function tampilkanModeManual(pesanStatus){
@@ -696,6 +695,7 @@
     $("checklist").innerHTML = LANGKAH_MANUAL;
     setStatus(pesanStatus || "");
     $("share-btn").hidden = true;
+    $("wa-link").hidden = false;
     $("wa-link").className = "go";
     $("wa-link-text").textContent = "Lanjut ke WhatsApp";
   }
@@ -769,8 +769,8 @@
     judulShare = "Pendaftaran WiFi CBN Fiber - " + nama;
     fileFoto = [siapkanFile(fileKtp, "foto-ktp"), siapkanFile(fileRumah, "foto-rumah")];
 
-    // wa.me selalu disiapkan: jadi jalur utama bila share file tidak
-    // didukung, dan jadi pembuka chat bila chat Faridh belum ada.
+    // wa.me tetap disiapkan sebagai jalur manual bila share file tidak
+    // didukung atau gagal; di mode share tombolnya disembunyikan.
     $("wa-link").href = "https://wa.me/" + WA_NUMBER + "?text=" +
       encodeURIComponent(inti + "Foto KTP dan foto rumah saya lampirkan di chat ini setelah pesan ini. Terima kasih.");
 
